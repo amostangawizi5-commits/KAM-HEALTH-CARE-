@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import AppShell from '../components/common/AppShell';
 import { useAuth } from '../hooks/useAuth';
 import { doctorService } from '../services/api';
+import PasswordField from '../components/common/PasswordField';
 
 const sidebarItems = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -113,15 +114,6 @@ const labTestOptions = [
   'COVID-19 Test',
 ];
 
-const medicineOptions = [
-  'Paracetamol',
-  'Amoxicillin',
-  'Ibuprofen',
-  'Metformin',
-  'ORS',
-  'Cetirizine',
-];
-
 const emptyConsultation = {
   symptoms: '',
   examination: '',
@@ -131,10 +123,12 @@ const emptyConsultation = {
 };
 
 const emptyPrescription = {
+  medicineId: '',
   medicine: '',
   dosage: '',
   frequency: '',
   duration: '',
+  quantity: '1',
   instructions: '',
 };
 
@@ -227,6 +221,8 @@ const DoctorDashboard = () => {
   const [prescription, setPrescription] =
     useState(emptyPrescription);
 
+  const [availableMedicines, setAvailableMedicines] = useState([]);
+
   const [labNotes, setLabNotes] = useState('');
 
   const [selectedTests, setSelectedTests] =
@@ -262,6 +258,9 @@ const DoctorDashboard = () => {
 
   useEffect(() => {
     loadDoctorQueue();
+    doctorService.getMedicines()
+      .then((response) => setAvailableMedicines(response.data.data || []))
+      .catch(() => setQueueError('Unable to load pharmacy medicines.'));
   }, []);
 
   useEffect(() => {
@@ -428,7 +427,7 @@ const DoctorDashboard = () => {
     {
       label: 'Pending Prescriptions',
       value:
-        prescription.medicine && currentPatient
+        prescription.medicineId && currentPatient
           ? 1
           : 0,
       icon: 'RX',
@@ -591,6 +590,15 @@ const DoctorDashboard = () => {
     }));
   };
 
+  const handleMedicineChange = (medicineId) => {
+    const selectedMedicine = availableMedicines.find((medicine) => medicine.id === medicineId);
+    setPrescription((prev) => ({
+      ...prev,
+      medicineId,
+      medicine: selectedMedicine?.name || '',
+    }));
+  };
+
   /* ===============================
      LAB TEST
   =============================== */
@@ -686,10 +694,11 @@ const DoctorDashboard = () => {
     }
 
     if (
-      !prescription.medicine ||
+      !prescription.medicineId ||
       !prescription.dosage ||
       !prescription.frequency ||
-      !prescription.duration
+      !prescription.duration ||
+      Number(prescription.quantity) < 1
     ) {
       alert(
         'Please complete medicine, dosage, frequency, and duration.'
@@ -707,6 +716,19 @@ const DoctorDashboard = () => {
         treatmentPlan: consultation.treatmentPlan,
         notes: consultation.notes || consultation.symptoms,
         decision: 'SEND_PHARMACY',
+      });
+
+      await doctorService.createPrescription({
+        visitId: currentPatient.visitId || currentPatient.id,
+        doctorId: user?.id,
+        items: [{
+          medicineId: prescription.medicineId,
+          dosage: prescription.dosage,
+          frequency: prescription.frequency,
+          duration: prescription.duration,
+          quantity: Number(prescription.quantity),
+          instructions: prescription.instructions,
+        }],
       });
 
       setCompletedPatients((prev) => [
@@ -1594,25 +1616,20 @@ const DoctorDashboard = () => {
 
               <select
                 className="form-select"
-                value={prescription.medicine}
-                onChange={(e) =>
-                  handlePrescriptionChange(
-                    'medicine',
-                    e.target.value
-                  )
-                }
+                value={prescription.medicineId}
+                onChange={(e) => handleMedicineChange(e.target.value)}
               >
                 <option value="">
                   Choose medicine
                 </option>
 
-                {medicineOptions.map(
+                {availableMedicines.map(
                   (medicine) => (
                     <option
-                      key={medicine}
-                      value={medicine}
+                      key={medicine.id}
+                      value={medicine.id}
                     >
-                      {medicine}
+                      {medicine.name} {medicine.currentStock > 0 ? `(${medicine.currentStock} in stock)` : '(out of stock)'}
                     </option>
                   )
                 )}
@@ -1702,6 +1719,18 @@ const DoctorDashboard = () => {
                 }
               />
 
+            </div>
+
+            <div className="col-12 col-md-6">
+              <label className="form-label fw-semibold">Quantity</label>
+              <input
+                className="form-control"
+                type="number"
+                min="1"
+                value={prescription.quantity}
+                onChange={(e) => handlePrescriptionChange('quantity', e.target.value)}
+                placeholder="15"
+              />
             </div>
 
 
@@ -2255,20 +2284,15 @@ const DoctorDashboard = () => {
               Doctor desk locked
             </h2>
 
-            <label htmlFor="doctor-lock-password">
-              Password
-            </label>
-
-            <input
+            <PasswordField
               id="doctor-lock-password"
-              type="password"
-              className="form-control"
+              label="Password"
+              className="doctor-password-field"
               value={lockPassword}
-              onChange={(event) =>
-                setLockPassword(event.target.value)
-              }
+              onChange={(event) => setLockPassword(event.target.value)}
               autoComplete="current-password"
               autoFocus
+              required
             />
 
             {lockError && (

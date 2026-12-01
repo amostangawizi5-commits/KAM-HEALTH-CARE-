@@ -73,7 +73,10 @@ const Login = () => {
     <div className="min-vh-100 d-flex flex-column bg-light">
 
       {/* ================= HEADER ================= */}
-      <header className="bg-white border-bottom shadow-sm py-3">
+      <header
+        className="bg-white border-bottom shadow-sm py-3"
+        style={{ position: 'sticky', top: 0, zIndex: 2000 }}
+      >
         <div className="container">
 
           <div className="d-flex align-items-center justify-content-center gap-3 gap-md-4">

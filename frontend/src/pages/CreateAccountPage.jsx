@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import logo from '../kazimililogo.png';
+import PasswordField from '../components/common/PasswordField';
 
 const CreateAccountPage = () => {
   const navigate = useNavigate();
@@ -82,10 +83,14 @@ const CreateAccountPage = () => {
               <label>Email</label>
               <input type="email" name="email" value={formData.email} onChange={handleChange} required />
             </div>
-            <div className="form-group">
-              <label>Password</label>
-              <input type="password" name="password" value={formData.password} onChange={handleChange} required />
-            </div>
+            <PasswordField
+              className="form-group"
+              label="Password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
             <div className="form-group">
               <label>Role</label>
               <select name="role" value={formData.role} onChange={handleChange} required>

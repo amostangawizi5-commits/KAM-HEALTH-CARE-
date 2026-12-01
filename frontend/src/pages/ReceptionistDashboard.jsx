@@ -13,6 +13,7 @@ import {
 } from '../components/reception';
 import { useAuth } from '../hooks/useAuth';
 import { patientService, visitService } from '../services/api';
+import PasswordField from '../components/common/PasswordField';
 
 const todayIso = () => new Date().toISOString().split('T')[0];
 
@@ -543,20 +544,15 @@ const ReceptionistDashboard = () => {
               {displayUser.name}
             </h2>
 
-            <label htmlFor="reception-lock-password">
-              Password
-            </label>
-
-            <input
+            <PasswordField
               id="reception-lock-password"
-              type="password"
-              className="form-control"
+              label="Password"
+              className="reception-password-field"
               value={lockPassword}
-              onChange={(event) =>
-                setLockPassword(event.target.value)
-              }
+              onChange={(event) => setLockPassword(event.target.value)}
               autoComplete="current-password"
               autoFocus
+              required
             />
 
             {lockError && (

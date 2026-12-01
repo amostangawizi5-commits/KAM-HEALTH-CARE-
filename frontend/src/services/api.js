@@ -67,6 +67,15 @@ export const doctorService = {
   getQueue: () => api.get('/doctor/queue'),
   startConsultation: (visitId) => api.patch(`/doctor/queue/${visitId}/start`),
   saveConsultation: (data) => api.post('/doctor/consultation', data),
+  getMedicines: () => api.get('/pharmacy/medicines'),
+  createPrescription: (data) => api.post('/doctor/prescribe', data),
+};
+
+export const pharmacyService = {
+  getMedicines: () => api.get('/pharmacy/medicines'),
+  addMedicine: (data) => api.post('/pharmacy/medicines', data),
+  getPrescriptions: (params = {}) => api.get('/pharmacy/prescriptions', { params }),
+  dispense: (data) => api.post('/pharmacy/dispense', data),
 };
 
 export default api;

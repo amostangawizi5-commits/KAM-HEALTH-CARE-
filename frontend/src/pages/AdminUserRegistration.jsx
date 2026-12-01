@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import AppShell from '../components/common/AppShell';
 import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
+import PasswordField from '../components/common/PasswordField';
 
 const staffRoles = [
   { value: 'RECEPTIONIST', label: 'Receptionist' },
@@ -220,10 +221,14 @@ const AdminUserRegistration = () => {
                     Email
                     <input type="email" name="email" value={formData.email} onChange={handleChange} required />
                   </label>
-                  <label>
-                    Password
-                    <input type="password" name="password" value={formData.password} onChange={handleChange} minLength="6" required />
-                  </label>
+                  <PasswordField
+                    label="Password"
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    minLength="6"
+                    required
+                  />
                   <label>
                     Role
                     <select name="role" value={formData.role} onChange={handleChange} required>
@@ -262,8 +267,15 @@ const AdminUserRegistration = () => {
             <div className="staff-lock-avatar">{initials}</div>
             <span className="staff-lock-kicker">Screen locked</span>
             <h2 id="staff-lock-title">Staff registration locked</h2>
-            <label htmlFor="staff-lock-password">Password</label>
-            <input id="staff-lock-password" type="password" value={lockPassword} onChange={(event) => setLockPassword(event.target.value)} autoComplete="current-password" autoFocus />
+            <PasswordField
+              id="staff-lock-password"
+              label="Password"
+              value={lockPassword}
+              onChange={(event) => setLockPassword(event.target.value)}
+              autoComplete="current-password"
+              autoFocus
+              required
+            />
             {lockError && <div className="staff-lock-error" role="alert">{lockError}</div>}
             <button type="submit" className="staff-lock-primary" disabled={lockLoading}>{lockLoading ? 'Unlocking...' : 'Unlock screen'}</button>
             <button type="button" className="staff-lock-secondary" onClick={handleLogout}>Logout instead</button>

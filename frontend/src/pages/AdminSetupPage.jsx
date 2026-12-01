@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
+import PasswordField from '../components/common/PasswordField';
 import logo from '../kazimililogo.png';
 
 const emptyForm = {
@@ -119,10 +120,13 @@ const AdminSetupPage = () => {
                 <span>Email</span>
                 <input type="email" name="email" value={formData.email} onChange={handleChange} required />
               </label>
-              <label>
-                <span>Password</span>
-                <input type="password" name="password" value={formData.password} onChange={handleChange} required />
-              </label>
+              <PasswordField
+                label="Password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
               <label className="wide-field">
                 <span>Phone</span>
                 <input type="tel" name="phone" value={formData.phone} onChange={handleChange} />

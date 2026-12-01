@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import AccountMenu from '../components/common/AccountMenu';
+import PasswordField from '../components/common/PasswordField';
 import api from '../services/api';
 
 const AdminStaffRegistration = () => {
@@ -394,6 +395,20 @@ const AdminStaffRegistration = () => {
               {fields.map((field) => {
                 if (field.type === 'hidden') {
                   return <input key={field.name} type="hidden" name={field.name} value={field.value} />;
+                }
+                if (field.type === 'password') {
+                  return (
+                    <PasswordField
+                      key={field.name}
+                      className="form-field"
+                      label={`${field.label}${field.required ? ' *' : ''}`}
+                      name={field.name}
+                      value={formData[field.name] || ''}
+                      onChange={(e) => handleFieldChange(field.name, e.target.value)}
+                      required={field.required}
+                      placeholder={`Enter ${field.label.toLowerCase()}`}
+                    />
+                  );
                 }
                 return (
                   <div key={field.name} className="form-field">

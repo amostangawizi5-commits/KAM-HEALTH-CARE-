@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import AppShell from '../components/common/AppShell';
 import { useAuth } from '../hooks/useAuth';
 import api, { adminService } from '../services/api';
+import PasswordField from '../components/common/PasswordField';
 
 const roleHome = {
   RECEPTIONIST: '/reception',
@@ -581,9 +582,9 @@ const Dashboard = () => {
         </form>
         <form onSubmit={handlePasswordSubmit}>
           <h3>Password</h3>
-          <label>Current Password<input type="password" value={passwordForm.currentPassword} onChange={(event) => setPasswordForm({ ...passwordForm, currentPassword: event.target.value })} required /></label>
-          <label>New Password<input type="password" value={passwordForm.newPassword} onChange={(event) => setPasswordForm({ ...passwordForm, newPassword: event.target.value })} minLength="6" required /></label>
-          <label>Confirm Password<input type="password" value={passwordForm.confirmPassword} onChange={(event) => setPasswordForm({ ...passwordForm, confirmPassword: event.target.value })} minLength="6" required /></label>
+          <PasswordField label="Current Password" value={passwordForm.currentPassword} onChange={(event) => setPasswordForm({ ...passwordForm, currentPassword: event.target.value })} required />
+          <PasswordField label="New Password" value={passwordForm.newPassword} onChange={(event) => setPasswordForm({ ...passwordForm, newPassword: event.target.value })} minLength="6" required />
+          <PasswordField label="Confirm Password" value={passwordForm.confirmPassword} onChange={(event) => setPasswordForm({ ...passwordForm, confirmPassword: event.target.value })} minLength="6" required />
           <button type="submit" disabled={accountSaving}>{accountSaving ? 'Saving...' : 'Change Password'}</button>
         </form>
       </div>
@@ -695,9 +696,6 @@ const Dashboard = () => {
               <span>System control panel</span>
             </div>
             <div className="admin-toolbar-spacer" />
-            <button type="button" className="admin-refresh-button" onClick={loadAdminOverview} disabled={loading}>
-              {loading ? 'Loading...' : 'Refresh'}
-            </button>
           </header>
 
           <div className="admin-portal-content">
@@ -731,8 +729,7 @@ const Dashboard = () => {
             <div className="admin-lock-avatar">{displayInitials}</div>
             <span className="admin-lock-kicker">Screen locked</span>
             <h2 id="admin-lock-title">Admin dashboard locked</h2>
-            <label htmlFor="admin-lock-password">Password</label>
-            <input id="admin-lock-password" type="password" value={lockPassword} onChange={(event) => setLockPassword(event.target.value)} autoComplete="current-password" autoFocus />
+            <PasswordField id="admin-lock-password" label="Password" value={lockPassword} onChange={(event) => setLockPassword(event.target.value)} autoComplete="current-password" autoFocus required />
             {lockError && <div className="admin-lock-error" role="alert">{lockError}</div>}
             <button type="submit" className="admin-lock-primary" disabled={lockLoading}>{lockLoading ? 'Unlocking...' : 'Unlock screen'}</button>
             <button type="button" className="admin-lock-secondary" onClick={handleLogout}>Logout instead</button>
@@ -763,8 +760,8 @@ const Dashboard = () => {
         .admin-toolbar-title strong { color: #214334; font-size: 15px; }
         .admin-toolbar-title span { color: #91a5c2; font-size: 12px; font-weight: 700; }
         .admin-toolbar-spacer { flex: 1; }
-        .admin-refresh-button, .admin-hero button, .admin-panel-title button, .admin-form-grid button, .admin-lock-primary { min-height: 42px; border: 1px solid #198754; border-radius: 10px; background: #198754; color: #ffffff; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; }
-        .admin-refresh-button:disabled, .admin-form-grid button:disabled, .admin-lock-primary:disabled { opacity: 0.7; cursor: progress; }
+        .admin-hero button, .admin-panel-title button, .admin-form-grid button, .admin-lock-primary { min-height: 42px; border: 1px solid #198754; border-radius: 10px; background: #198754; color: #ffffff; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; }
+        .admin-form-grid button:disabled, .admin-lock-primary:disabled { opacity: 0.7; cursor: progress; }
         .admin-portal-content { width: min(100%, 1320px); margin: 28px auto 0; }
         .admin-breadcrumb { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; color: #9badc8; font-size: 14px; font-weight: 600; }
         .admin-breadcrumb strong { color: #214334; }

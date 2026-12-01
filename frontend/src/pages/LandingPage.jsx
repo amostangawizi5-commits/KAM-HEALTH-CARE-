@@ -2,59 +2,31 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../kazimililogo.png';
 
+const services = [
+  { icon: 'PR', title: 'Patient Registration', text: 'Register patients, create visits, and manage the outpatient queue.' },
+  { icon: 'OP', title: 'Outpatient Consultation', text: 'Move patients from reception to consultant and doctor with a shared record.' },
+  { icon: 'PH', title: 'Pharmacy Management', text: 'Receive prescriptions, control medicine stock, dispense, and hand over billing.' },
+  { icon: 'LB', title: 'Laboratory Services', text: 'Coordinate investigations and return results to the clinical team.' },
+  { icon: 'BL', title: 'Billing and Payments', text: 'Track pharmacy invoices, payments, receipts, and outstanding balances.' },
+  { icon: 'RP', title: 'Reports and Oversight', text: 'Give managers a clear view of patients, staff, stock, and service activity.' },
+];
+
 const LandingPage = () => {
   const navigate = useNavigate();
 
   return (
-    <main className="min-vh-100 d-flex align-items-center justify-content-center bg-light">
-
-      <section
-        className="d-flex flex-column align-items-center justify-content-center text-center p-4 w-100"
-        aria-label="KazimiliCare loading screen"
-      >
-
-        {/* Title */}
-        <p className="text-primary fw-bold fs-2 mb-4">
-          KAZIMILICARE
-        </p>
-
-        {/* Loader */}
-        <div
-          className="position-relative d-flex align-items-center justify-content-center"
-          style={{ width: '168px', height: '168px' }}
-        >
-          <div
-            className="spinner-border text-success"
-            style={{ width: '168px', height: '168px' }}
-            role="status"
-          >
-            <span className="visually-hidden">Loading...</span>
-          </div>
-
-          <img
-            src={logo}
-            alt="KazimiliCare Logo"
-            className="position-absolute img-fluid rounded bg-white p-1"
-            style={{ width: '82px', height: '82px' }}
-          />
-        </div>
-
-        {/* Subtitle */}
-        <p className="text-primary fw-bold mt-4 mb-0">
-          Please wait ... loading
-        </p>
-
-        {/* Login Button */}
-        <button
-          type="button"
-          className="btn btn-primary fw-bold mt-4 px-4 py-2"
-          onClick={() => navigate('/login')}
-        >
-          Open Login
-        </button>
-
-      </section>
-
+    <main className="portal-home">
+      <div className="portal-topline"><div className="portal-container portal-topline-inner"><span>The United Republic of Tanzania</span><span>KazimiliCare Hospital Operations Management Portal</span></div></div>
+      <header className="portal-header"><div className="portal-container portal-header-inner"><button type="button" className="portal-brand" onClick={() => navigate('/')}><img src={logo} alt="KazimiliCare logo" /><span><strong>KAZIMILICARE</strong><small>Hospital Management System</small></span></button><nav aria-label="Primary navigation"><a href="#services">Services</a><a href="#about">About the portal</a><button type="button" className="portal-login-button" onClick={() => navigate('/login')}>Staff sign in</button></nav></div></header>
+      <section className="portal-hero"><div className="portal-container portal-hero-grid"><div className="portal-hero-copy"><span className="portal-kicker">Integrated health facility services</span><h1>One connected system for better patient care.</h1><p>KazimiliCare brings registration, clinical consultation, laboratory, pharmacy, billing, and management workflows into one secure hospital portal.</p><div className="portal-hero-actions"><button type="button" className="portal-primary" onClick={() => navigate('/login')}>Open staff portal <span>→</span></button><button type="button" className="portal-secondary" onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Explore services</button></div><div className="portal-hero-note"><span className="portal-check">✓</span><span>Designed for coordinated facility operations and accountable service delivery.</span></div></div><div className="portal-hero-visual" aria-label="Connected hospital services illustration"><div className="portal-visual-ring portal-ring-one" /><div className="portal-visual-ring portal-ring-two" /><div className="portal-visual-center"><img src={logo} alt="" /><strong>KC</strong><small>Connected care</small></div><div className="portal-service-chip chip-one"><b>PR</b><span>Registration</span></div><div className="portal-service-chip chip-two"><b>PH</b><span>Pharmacy</span></div><div className="portal-service-chip chip-three"><b>OP</b><span>Clinical care</span></div></div></div></section>
+      <section className="portal-trust"><div className="portal-container portal-trust-grid"><div><strong>Integrated facility workflow</strong><span>From first registration to final billing handoff</span></div><div><strong>Role-based access</strong><span>Each team sees the work they are responsible for</span></div><div><strong>Operational visibility</strong><span>Live queues, stock, and patient status</span></div></div></section>
+      <section id="services" className="portal-services"><div className="portal-container"><div className="portal-section-heading"><span className="portal-kicker">Services</span><h2>Everything your facility needs in one place</h2><p>Use the connected modules to make patient movement, clinical decisions, and supply management easier to follow.</p></div><div className="portal-service-grid">{services.map((service) => <article key={service.title} className="portal-service-card"><div className="portal-service-icon">{service.icon}</div><h3>{service.title}</h3><p>{service.text}</p><span className="portal-card-arrow">View module <b>→</b></span></article>)}</div></div></section>
+      <section id="about" className="portal-about"><div className="portal-container portal-about-grid"><div><span className="portal-kicker">KazimiliCare</span><h2>Built around the way a patient moves through care.</h2></div><div><p>Every handoff is visible: reception registers the patient, consultants assess, doctors decide, pharmacy dispenses from live stock, and cashier receives the billing handoff.</p><button type="button" className="portal-link-button" onClick={() => navigate('/login')}>Continue to the portal <span>→</span></button></div></div></section>
+      <footer className="portal-footer"><div className="portal-container portal-footer-inner"><div><strong>KAZIMILICARE</strong><span>Hospital Management System</span></div><span>Secure facility operations portal</span></div></footer>
+      <style>{`
+        .portal-home{min-height:100vh;color:#17323a;background:#f7faf9;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.portal-container{width:min(1160px,calc(100% - 40px));margin:0 auto}.portal-topline{background:#0c5b62;color:#d9f1ed;font-size:12px}.portal-topline-inner{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:16px}.portal-header{background:rgba(255,255,255,.96);border-bottom:1px solid #dbe8e5;position:sticky;top:0;z-index:5}.portal-header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.portal-brand{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;color:#113e44;text-align:left;cursor:pointer}.portal-brand img{width:48px;height:48px;object-fit:contain}.portal-brand span{display:grid;gap:2px}.portal-brand strong{font-size:17px;letter-spacing:.08em}.portal-brand small{color:#658087;font-size:11px}.portal-header nav{display:flex;align-items:center;gap:25px}.portal-header nav a{color:#3c5d63;text-decoration:none;font-size:14px;font-weight:700}.portal-header nav a:hover{color:#0c7072}.portal-login-button,.portal-primary,.portal-secondary,.portal-link-button{font:inherit;font-weight:800;cursor:pointer}.portal-login-button{border:1px solid #0c7072;border-radius:5px;background:#0c7072;color:#fff;padding:11px 18px}.portal-hero{background:linear-gradient(135deg,#eaf7f4 0%,#f7faf9 55%,#d8eeee 100%);border-bottom:1px solid #d4e6e3}.portal-hero-grid{min-height:510px;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:45px}.portal-hero-copy{padding:60px 0}.portal-kicker{color:#0c7072;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.12em}.portal-hero h1{max-width:680px;margin:14px 0 16px;color:#12454b;font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,5vw,68px);font-weight:500;line-height:1.03}.portal-hero p{max-width:620px;color:#536f74;font-size:17px;line-height:1.7}.portal-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.portal-primary,.portal-secondary{border-radius:5px;padding:13px 19px}.portal-primary{border:1px solid #0c7072;background:#0c7072;color:#fff}.portal-secondary{border:1px solid #91b9b7;background:transparent;color:#0c5b62}.portal-primary span,.portal-link-button span{margin-left:13px;font-size:18px}.portal-hero-note{display:flex;align-items:center;gap:9px;margin-top:28px;color:#607a7e;font-size:13px}.portal-check{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#d1ebe3;color:#0b7771;font-weight:900}.portal-hero-visual{position:relative;min-height:420px}.portal-visual-ring{position:absolute;border:1px solid rgba(12,112,114,.2);border-radius:50%;inset:13%;transform:rotate(-15deg)}.portal-ring-two{inset:25%;border-style:dashed;transform:rotate(25deg)}.portal-visual-center{position:absolute;top:50%;left:50%;width:142px;height:142px;transform:translate(-50%,-50%);display:grid;place-items:center;align-content:center;gap:1px;border:8px solid rgba(255,255,255,.86);border-radius:50%;background:#0c7072;color:#fff;box-shadow:0 20px 50px rgba(12,91,98,.2)}.portal-visual-center img{width:40px;height:40px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.9}.portal-visual-center strong{font-size:20px;letter-spacing:.1em}.portal-visual-center small{font-size:10px;color:#caece8}.portal-service-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #c9e2df;border-radius:5px;background:rgba(255,255,255,.94);box-shadow:0 9px 25px rgba(20,72,77,.09);color:#3a6267;font-size:12px;font-weight:800}.portal-service-chip b{display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#e2f2ed;color:#0c7072;font-size:10px}.chip-one{top:18%;left:4%}.chip-two{right:2%;top:34%}.chip-three{bottom:17%;left:17%}.portal-trust{background:#fff;border-bottom:1px solid #e2ecea}.portal-trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:25px 0}.portal-trust-grid div{display:grid;gap:4px;border-left:3px solid #80bbb0;padding-left:13px}.portal-trust-grid strong{color:#1d5356;font-size:14px}.portal-trust-grid span{color:#70878a;font-size:12px}.portal-services{padding:86px 0 95px;background:#fff}.portal-section-heading{max-width:650px;margin-bottom:32px}.portal-section-heading h2,.portal-about h2{margin:10px 0;color:#164a4f;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,45px);font-weight:500;line-height:1.1}.portal-section-heading p,.portal-about p{color:#668085;line-height:1.7}.portal-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.portal-service-card{min-height:210px;padding:23px;border:1px solid #d9e8e5;background:#fbfdfc;transition:transform .2s,box-shadow .2s}.portal-service-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(22,75,80,.1)}.portal-service-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:18px;border-radius:4px;background:#dcefe9;color:#0c7072;font-size:11px;font-weight:900;letter-spacing:.04em}.portal-service-card h3{margin:0 0 9px;color:#214f53;font-size:17px}.portal-service-card p{min-height:51px;margin:0;color:#70878a;font-size:13px;line-height:1.6}.portal-card-arrow{display:block;margin-top:18px;color:#0c7072;font-size:12px;font-weight:900}.portal-card-arrow b{margin-left:7px;font-size:16px}.portal-about{padding:74px 0;background:#eaf6f2;border-top:1px solid #d6eae3}.portal-about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.portal-about h2{max-width:540px}.portal-about p{max-width:520px}.portal-link-button{padding:0;border:0;background:transparent;color:#0c7072}.portal-footer{background:#0d454c;color:#d5ece6}.portal-footer-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px}.portal-footer-inner div{display:grid;gap:3px}.portal-footer-inner strong{font-size:14px;letter-spacing:.08em}.portal-footer-inner span{color:#a9cdca}@media(max-width:800px){.portal-topline-inner{align-items:flex-start;flex-direction:column;padding:8px 0;gap:2px}.portal-header-inner{min-height:68px}.portal-header nav a{display:none}.portal-hero-grid{grid-template-columns:1fr;gap:0}.portal-hero-copy{padding:65px 0 20px}.portal-hero-visual{min-height:335px}.portal-visual-ring{inset:8% 14%}.portal-service-grid{grid-template-columns:repeat(2,1fr)}.portal-about-grid{grid-template-columns:1fr;gap:10px}.portal-trust-grid{grid-template-columns:1fr;gap:17px}}@media(max-width:520px){.portal-container{width:min(100% - 28px,1160px)}.portal-brand small{display:none}.portal-brand strong{font-size:14px}.portal-hero h1{font-size:43px}.portal-service-grid{grid-template-columns:1fr}.portal-trust-grid{padding:22px 0}.portal-footer-inner{align-items:flex-start;flex-direction:column;padding:20px 0}}
+        .portal-services{background:#f7fbfa}.portal-service-grid{gap:22px}.portal-service-card{position:relative;min-height:225px;padding:28px;border:1px solid #d7e9e5;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(20,77,81,.06)}.portal-service-card::after{content:"";position:absolute;left:28px;right:28px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:#d9eee8}.portal-service-card:hover{transform:translateY(-6px);border-color:#8ec8bd;box-shadow:0 16px 34px rgba(22,75,80,.13)}.portal-service-card:hover::after{background:#0c7072}.portal-service-icon{width:48px;height:48px;margin-bottom:20px;border-radius:12px}.portal-service-card h3{font-size:18px}.portal-card-arrow{margin-top:20px}
+      `}</style>
     </main>
   );
 };

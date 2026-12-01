@@ -114,8 +114,9 @@ const AppShell = ({
         }
 
         .ministry-banner {
-          position: relative;
-          z-index: 1000;
+          position: sticky;
+          top: 0;
+          z-index: 2000;
           padding: 16px clamp(18px, 4vw, 40px);
           border-bottom: 1px solid #dee2e6;
           background: #ffffff;
@@ -198,7 +199,19 @@ const AppShell = ({
           gap: 18px;
           position: sticky;
           top: 0;
-          z-index: 50;
+          z-index: 2000;
+        }
+
+        /* Role dashboards keep their own toolbars below the shared Ministry banner. */
+        .admin-toolbar,
+        .doctor-toolbar,
+        .consultant-toolbar,
+        .cashier-toolbar,
+        .reception-toolbar,
+        .lab-page-heading {
+          position: sticky !important;
+          top: 113px !important;
+          z-index: 1500 !important;
         }
 
         .app-shell-brand {
